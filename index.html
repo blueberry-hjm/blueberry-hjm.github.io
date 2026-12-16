@@ -255,15 +255,15 @@
             <path d="M24 242q-1-13-10-21m14 20q4-13 13-16m32 12q0-10-9-16m104 20q-2-9-10-13m16 15q1-10 9-13m633 21q-5-16-14-19m7 22q-13-13-24-14m17 17q-12-7-20-4"/>
           </g>
           <g fill="none" stroke="none" aria-hidden="true">
-            <path id="mg-flight-a" d="M785 116C714 79 654 49 591 68C520 88 510 153 426 146C354 140 393 70 335 57C272 34 174 43 194 86C203 106 221 104 245 106"/>
-            <path id="mg-flight-b" d="M40 186C74 209 163 204 203 175C238 150 212 112 285 98C351 86 400 113 378 145C355 178 316 143 267 106"/>
+            <path id="mg-flight-a" d="M785 116C714 79 654 49 591 68C520 88 510 153 426 146C354 140 393 70 335 57C272 34 174 43 194 86C203 106 211 102 226 105"/>
+            <path id="mg-flight-b" d="M40 186C74 209 163 204 203 175C238 150 212 112 285 98C351 86 400 113 378 145C355 178 318 143 273 105"/>
           </g>
-          <g class="mg-oriole" transform="translate(245 106)">
+          <g class="mg-oriole" transform="translate(226 105)">
             <use href="#mg-bird-body"/>
             <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
             <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
           </g>
-          <g class="mg-oriole" transform="translate(267 106) scale(-.87 .87)">
+          <g class="mg-oriole" transform="translate(273 105) scale(-.87 .87)">
             <use href="#mg-bird-body"/>
             <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
             <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
@@ -520,7 +520,7 @@
     const birds = Array.from(scene.querySelectorAll('.mg-oriole')).map((node, i) => ({
       node, wing: node.querySelector('.mg-wing'), feet: node.querySelector('.mg-feet'),
       len: tracks[i].getTotalLength(), path: tracks[i], duration: [10.4, 12][i], size: [1, .87][i],
-      x: [245, 267][i], face: [1, -1][i]
+      x: [226, 273][i], face: [1, -1][i]
     }));
     const tucked = 'M3-4Q-7-8-16 0Q-6 6 3 1Z';
     let token = 0, clock = 0, last = null, active = false, began = false, onscreen = false;
@@ -529,7 +529,7 @@
       button.querySelector('[data-lang="zh"]').textContent = zh;
     }
     function perch(b) {
-      b.node.setAttribute('transform', `translate(${b.x} 106) scale(${b.face*b.size} ${b.size})`);
+      b.node.setAttribute('transform', `translate(${b.x} 105) scale(${b.face*b.size} ${b.size})`);
       b.wing.setAttribute('d', tucked);
       b.feet.setAttribute('opacity', '1');
     }
