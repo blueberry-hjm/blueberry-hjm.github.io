@@ -102,6 +102,17 @@
       .whale-stream{position:relative;inset:auto;height:56px;margin:10px 0 -16px;opacity:.9}
     }
     @media(prefers-reduced-motion:reduce){.whale-stream{opacity:.6}}
+
+    .moon-garden{margin:20px 0 26px;overflow:hidden;background:#14273a;border:1px solid #304c4f;border-radius:12px;position:relative;scroll-margin-top:60px}
+    .moon-garden svg{display:block;width:100%;height:auto;pointer-events:none}
+    .moon-garden figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;background:#13283a;color:#f5e2b7;font:13px var(--sans);letter-spacing:.04em}
+    .mg-replay{min-height:32px;border:1px solid #78958e;border-radius:5px;background:#203b4b;color:#fff0cd;padding:3px 10px;font:inherit;cursor:pointer}
+    .mg-replay:hover{background:#2b4d5d}.mg-replay:focus-visible{outline:2px solid #f2d392;outline-offset:2px}
+    .moon-garden:not(.mg-active) .mg-mist,.moon-garden:not(.mg-active) .mg-shimmer,.moon-garden:not(.mg-active) .mg-willow{animation-play-state:paused}
+    .mg-mist{animation:mg-drift 7s ease-in-out infinite alternate}.mg-shimmer{animation:mg-glimmer 3.3s ease-in-out infinite alternate}.mg-willow{animation:mg-sway 3.9s var(--mg-delay) ease-in-out infinite alternate}
+    @keyframes mg-drift{to{transform:translateX(26px)}}@keyframes mg-glimmer{to{opacity:.72;transform:translateX(2px)}}@keyframes mg-sway{from{transform:rotate(-2.8deg)}to{transform:rotate(3deg)}}
+    @media(max-width:640px){.moon-garden{margin:13px 0 21px}.moon-garden figcaption{font-size:12px;padding:5px 9px}.mg-replay{min-height:36px}}
+    @media(prefers-reduced-motion:reduce){.moon-garden .mg-mist,.moon-garden .mg-shimmer,.moon-garden .mg-willow{animation:none}}
   </style>
 </head>
 <body>
@@ -140,6 +151,129 @@
           <article class="research-card"><span class="number">03 — MLLM</span><h3 class="en">Multimodal Large Language Models</h3><h3 data-lang="zh">多模态大语言模型</h3><p class="en">Emotion perception and open-vocabulary affective understanding in complex settings.</p><p data-lang="zh">复杂场景下的情感感知与开放词汇情感理解。</p></article>
         </div>
       </section>
+      <figure class="moon-garden" id="moon-garden">
+        <svg viewBox="0 0 820 292" role="img" aria-labelledby="moon-garden-name">
+          <title id="moon-garden-name">Two golden orioles meet on a willow as a young man watches the full moon from a lakeside pavilion. / 双鹂栖柳，少年在湖边凉亭中仰望圆月。</title>
+          <defs>
+            <linearGradient id="mg-sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#111d37"/><stop offset=".72" stop-color="#223d50"/><stop offset="1" stop-color="#496461"/>
+            </linearGradient>
+            <linearGradient id="mg-water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#385c60"/><stop offset="1" stop-color="#152e42"/>
+            </linearGradient>
+            <linearGradient id="mg-moon" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#fff9d8"/><stop offset="1" stop-color="#e6c992"/>
+            </linearGradient>
+            <radialGradient id="mg-halo">
+              <stop offset=".26" stop-color="#f9ddb1" stop-opacity=".36"/><stop offset="1" stop-color="#f9ddb1" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mg-roof" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#63857d"/><stop offset="1" stop-color="#224350"/>
+            </linearGradient>
+            <g id="mg-leaf">
+              <path d="M0 0 Q8 1 11 11 Q4 10 0 0" fill="currentColor"/>
+            </g>
+            <g id="mg-bird-body">
+              <path d="M-10 1L-23 5L-17 9L-7 6Z" fill="#222537"/>
+              <path d="M-14 0Q-8-9 4-7Q7-12 13-9Q18-7 17-2Q16 5 9 7Q-5 12-14 0Z" fill="#f5c64e"/>
+              <path d="M-9 3Q1 6 9 3Q6 10-3 8Z" fill="#ffe39a"/>
+              <path d="M5-6Q10-7 16-5L15-2Q10-4 7-3Z" fill="#292534"/>
+              <circle cx="12" cy="-5.5" r="1.25" fill="#131a29"/><circle cx="12.4" cy="-5.9" r=".42" fill="#fff5cb"/>
+              <path d="M17-4L22-1L17 0Z" fill="#e78662"/>
+            </g>
+          </defs>
+          <path d="M0 0H820V292H0Z" fill="url(#mg-sky)"/>
+          <g fill="#f8e7b5">
+            <circle cx="92" cy="40" r="1" opacity=".65"/><circle cx="188" cy="23" r="1.3" opacity=".77"/><circle cx="268" cy="57" r="1.15" opacity=".54"/><circle cx="349" cy="28" r="1" opacity=".72"/><circle cx="395" cy="53" r="1.2" opacity=".53"/><circle cx="548" cy="25" r="1.14" opacity=".74"/><circle cx="673" cy="33" r="1.25" opacity=".64"/><circle cx="762" cy="65" r="1.1" opacity=".56"/><path d="M577 52v10m-5-5h10M304 41v7m-3.5-3.5h7" opacity=".68" stroke="#f2dbae" stroke-width="1"/>
+          </g>
+          <circle cx="472" cy="66" r="105" fill="url(#mg-halo)"/>
+          <circle cx="472" cy="66" r="39" fill="url(#mg-moon)"/>
+          <g fill="#ba956a" opacity=".16"><path d="M456 43q-13 7-12 18q4 5 12 1t8-15q-3-5-8-4Zm27 18q-8 0-9 8t-10 11q4 11 17 10q19-8 11-22q-3-5-9-7Z"/><circle cx="490" cy="45" r="4"/><circle cx="449" cy="76" r="3"/></g>
+          <g class="mg-mist" fill="none" stroke="#b6cbc4" stroke-linecap="round">
+            <path d="M290 85q36-6 75 0t73 0m43 4q53-5 102 0" opacity=".37"/><path d="M375 93q44-2 82 0m4 0h24M553 82h41M691 58h46" opacity=".25"/>
+          </g>
+          <path d="M0 167Q48 145 93 153T174 156Q213 148 254 163Q303 143 336 150T409 157Q465 141 522 162Q569 138 619 150T697 161Q755 142 820 154V222H0Z" fill="#3c6065"/>
+          <path d="M0 180Q68 163 119 179T217 177Q265 165 319 179T423 183Q488 173 541 180T638 181Q730 155 820 174V226H0Z" fill="#2d5059"/>
+          <path d="M0 193H820V292H0Z" fill="url(#mg-water)"/>
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#a9c0b5" stroke-width="1" opacity=".25">
+              <path d="M11 210h109m148-5h83m-44 21h94m-70 28h48m-69 18h76m-381 0h111m144-21h46m254-30h97m-91 41h126m-98 19h63m101-56h54m-60 42h54M218 207h29M542 248h62"/>
+              <path d="M13 229q49 3 91 0m279-32q85 2 157 0m117 41q47 2 101 0m-156 41h28M206 280h23"/>
+            </g>
+            <g stroke="#ecd49c" opacity=".47" class="mg-shimmer">
+              <path d="M448 200h51m-67 8h79m-96 10h38m13 0h59m-83 9h81m-102 10h53m13 0h48m-122 13h109m-123 12h71m10 0h47m-99 11h65m-84 10h35m27 0h73"/>
+            </g>
+          </g>
+          <!-- Willow and its shoreline -->
+          <path d="M0 242Q39 218 94 223Q134 223 166 230Q207 236 247 248Q211 258 148 265L0 278Z" fill="#183b42"/>
+          <path d="M0 249Q64 233 108 237t102 12" fill="none" stroke="#668578" stroke-width="1.5" opacity=".56"/>
+          <path d="M87 242q22-22 27-49q6-33 0-61c-2-13 0-29 7-49q-4 35 7 49q11-22 39-42q20-15 60-21q-43 16-64 37q-34 36-34 71q-2 38 15 62q-15-7-27-4q-13 6-30 7Z" fill="#101f2d"/>
+          <path d="M120 222q14-45 5-80q12 25 0 72m8-66q18-37 48-48" fill="none" stroke="#587270" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M117 139Q102 98 65 88T13 96M131 122q46-35 94-25t65 35M130 126q49-26 105-12l34-1M147 105q45-43 104-38" fill="none" stroke="#293c46" stroke-width="4" stroke-linecap="round"/>
+          <path d="M145 111q50-13 90 3l34-1" fill="none" stroke="#97a694" stroke-width="1.4" opacity=".8"/>
+          <g><g class="mg-willow" style="transform-origin:26px 92px;--mg-delay:0.00s"><path d="M26 92q-6 22.0 -6 71" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(24.0 104.9) rotate(34) scale(1.06)" style="color:#648d84" opacity="0.80"/><use href="#mg-leaf" transform="translate(23.2 111.4) rotate(-30) scale(0.89)" style="color:#88a78b" opacity="0.67"/><use href="#mg-leaf" transform="translate(22.4 117.8) rotate(32) scale(0.98)" style="color:#88a78b" opacity="0.92"/><use href="#mg-leaf" transform="translate(21.8 124.3) rotate(-27) scale(1.01)" style="color:#9eb78e" opacity="0.72"/><use href="#mg-leaf" transform="translate(21.2 130.7) rotate(22) scale(0.95)" style="color:#9eb78e" opacity="0.79"/><use href="#mg-leaf" transform="translate(20.8 137.2) rotate(-27) scale(1.08)" style="color:#9eb78e" opacity="0.95"/><use href="#mg-leaf" transform="translate(20.4 143.6) rotate(28) scale(0.75)" style="color:#9eb78e" opacity="0.83"/><use href="#mg-leaf" transform="translate(20.2 150.1) rotate(-32) scale(0.78)" style="color:#bdd1a1" opacity="0.63"/><use href="#mg-leaf" transform="translate(20.0 156.5) rotate(31) scale(0.83)" style="color:#648d84" opacity="0.86"/></g>
+<g class="mg-willow" style="transform-origin:45px 86px;--mg-delay:-0.33s"><path d="M45 86q-2 30.1 -2 97" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(44.3 103.6) rotate(26) scale(0.94)" style="color:#88a78b" opacity="0.67"/><use href="#mg-leaf" transform="translate(44.1 112.5) rotate(-31) scale(0.98)" style="color:#648d84" opacity="0.91"/><use href="#mg-leaf" transform="translate(43.8 121.3) rotate(23) scale(1.10)" style="color:#9eb78e" opacity="0.77"/><use href="#mg-leaf" transform="translate(43.6 130.1) rotate(-25) scale(0.75)" style="color:#9eb78e" opacity="0.83"/><use href="#mg-leaf" transform="translate(43.4 138.9) rotate(27) scale(0.84)" style="color:#88a78b" opacity="0.63"/><use href="#mg-leaf" transform="translate(43.3 147.7) rotate(-35) scale(0.74)" style="color:#88a78b" opacity="0.90"/><use href="#mg-leaf" transform="translate(43.1 156.5) rotate(30) scale(0.85)" style="color:#88a78b" opacity="0.81"/><use href="#mg-leaf" transform="translate(43.1 165.4) rotate(-18) scale(0.99)" style="color:#648d84" opacity="0.92"/><use href="#mg-leaf" transform="translate(43.0 174.2) rotate(31) scale(0.81)" style="color:#bdd1a1" opacity="0.93"/></g>
+<g class="mg-willow" style="transform-origin:67px 87px;--mg-delay:-0.66s"><path d="M67 87q3 33.8 3 109" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(68.0 106.8) rotate(19) scale(0.86)" style="color:#9eb78e" opacity="0.65"/><use href="#mg-leaf" transform="translate(68.4 116.7) rotate(-34) scale(1.02)" style="color:#bdd1a1" opacity="0.85"/><use href="#mg-leaf" transform="translate(68.8 126.6) rotate(29) scale(1.07)" style="color:#88a78b" opacity="0.78"/><use href="#mg-leaf" transform="translate(69.1 136.5) rotate(-34) scale(1.10)" style="color:#648d84" opacity="0.94"/><use href="#mg-leaf" transform="translate(69.4 146.5) rotate(26) scale(1.07)" style="color:#bdd1a1" opacity="0.93"/><use href="#mg-leaf" transform="translate(69.6 156.4) rotate(-31) scale(0.99)" style="color:#9eb78e" opacity="0.95"/><use href="#mg-leaf" transform="translate(69.8 166.3) rotate(36) scale(1.00)" style="color:#88a78b" opacity="0.67"/><use href="#mg-leaf" transform="translate(69.9 176.2) rotate(-20) scale(0.78)" style="color:#648d84" opacity="0.64"/><use href="#mg-leaf" transform="translate(70.0 186.1) rotate(27) scale(0.91)" style="color:#9eb78e" opacity="0.85"/></g>
+<g class="mg-willow" style="transform-origin:90px 98px;--mg-delay:-0.99s"><path d="M90 98q6 24.5 6 79" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(92.0 112.4) rotate(23) scale(1.01)" style="color:#9eb78e" opacity="0.95"/><use href="#mg-leaf" transform="translate(92.8 119.5) rotate(-30) scale(0.81)" style="color:#9eb78e" opacity="0.95"/><use href="#mg-leaf" transform="translate(93.6 126.7) rotate(25) scale(0.77)" style="color:#648d84" opacity="0.87"/><use href="#mg-leaf" transform="translate(94.2 133.9) rotate(-21) scale(0.81)" style="color:#648d84" opacity="0.78"/><use href="#mg-leaf" transform="translate(94.8 141.1) rotate(31) scale(0.72)" style="color:#9eb78e" opacity="0.74"/><use href="#mg-leaf" transform="translate(95.2 148.3) rotate(-24) scale(1.13)" style="color:#bdd1a1" opacity="0.66"/><use href="#mg-leaf" transform="translate(95.6 155.5) rotate(24) scale(0.96)" style="color:#bdd1a1" opacity="0.70"/><use href="#mg-leaf" transform="translate(95.8 162.6) rotate(-33) scale(0.71)" style="color:#9eb78e" opacity="0.78"/><use href="#mg-leaf" transform="translate(96.0 169.8) rotate(19) scale(0.75)" style="color:#9eb78e" opacity="0.91"/></g>
+<g class="mg-willow" style="transform-origin:110px 109px;--mg-delay:-1.32s"><path d="M110 109q-9 28.2 -9 91" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(107.0 125.5) rotate(32) scale(0.87)" style="color:#bdd1a1" opacity="0.88"/><use href="#mg-leaf" transform="translate(105.8 133.8) rotate(-22) scale(1.13)" style="color:#88a78b" opacity="0.87"/><use href="#mg-leaf" transform="translate(104.6 142.1) rotate(32) scale(1.02)" style="color:#bdd1a1" opacity="0.70"/><use href="#mg-leaf" transform="translate(103.7 150.4) rotate(-27) scale(1.06)" style="color:#648d84" opacity="0.70"/><use href="#mg-leaf" transform="translate(102.9 158.6) rotate(39) scale(0.97)" style="color:#9eb78e" opacity="0.69"/><use href="#mg-leaf" transform="translate(102.2 166.9) rotate(-20) scale(0.84)" style="color:#9eb78e" opacity="0.73"/><use href="#mg-leaf" transform="translate(101.7 175.2) rotate(25) scale(0.88)" style="color:#9eb78e" opacity="0.79"/><use href="#mg-leaf" transform="translate(101.3 183.5) rotate(-34) scale(1.12)" style="color:#648d84" opacity="0.74"/><use href="#mg-leaf" transform="translate(101.1 191.7) rotate(23) scale(0.66)" style="color:#648d84" opacity="0.75"/></g>
+<g class="mg-willow" style="transform-origin:158px 96px;--mg-delay:-1.65s"><path d="M158 96q3 29.1 3 94" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(159.0 113.1) rotate(19) scale(0.92)" style="color:#648d84" opacity="0.72"/><use href="#mg-leaf" transform="translate(159.4 121.6) rotate(-22) scale(1.09)" style="color:#88a78b" opacity="0.64"/><use href="#mg-leaf" transform="translate(159.8 130.2) rotate(28) scale(1.03)" style="color:#88a78b" opacity="0.84"/><use href="#mg-leaf" transform="translate(160.1 138.7) rotate(-38) scale(0.91)" style="color:#648d84" opacity="0.66"/><use href="#mg-leaf" transform="translate(160.4 147.3) rotate(38) scale(0.72)" style="color:#9eb78e" opacity="0.83"/><use href="#mg-leaf" transform="translate(160.6 155.8) rotate(-38) scale(0.79)" style="color:#9eb78e" opacity="0.75"/><use href="#mg-leaf" transform="translate(160.8 164.4) rotate(28) scale(0.84)" style="color:#88a78b" opacity="0.62"/><use href="#mg-leaf" transform="translate(160.9 172.9) rotate(-18) scale(1.14)" style="color:#88a78b" opacity="0.80"/><use href="#mg-leaf" transform="translate(161.0 181.5) rotate(28) scale(0.87)" style="color:#bdd1a1" opacity="0.63"/></g>
+<g class="mg-willow" style="transform-origin:180px 85px;--mg-delay:-1.98s"><path d="M180 85q16 32.5 16 105" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(185.3 104.1) rotate(26) scale(1.13)" style="color:#9eb78e" opacity="0.75"/><use href="#mg-leaf" transform="translate(187.5 113.6) rotate(-29) scale(1.08)" style="color:#bdd1a1" opacity="0.75"/><use href="#mg-leaf" transform="translate(189.5 123.2) rotate(23) scale(0.79)" style="color:#88a78b" opacity="0.72"/><use href="#mg-leaf" transform="translate(191.2 132.7) rotate(-31) scale(1.07)" style="color:#648d84" opacity="0.70"/><use href="#mg-leaf" transform="translate(192.7 142.3) rotate(25) scale(0.99)" style="color:#88a78b" opacity="0.95"/><use href="#mg-leaf" transform="translate(193.9 151.8) rotate(-19) scale(0.82)" style="color:#648d84" opacity="0.89"/><use href="#mg-leaf" transform="translate(194.8 161.4) rotate(19) scale(0.85)" style="color:#bdd1a1" opacity="0.67"/><use href="#mg-leaf" transform="translate(195.5 170.9) rotate(-39) scale(0.69)" style="color:#9eb78e" opacity="0.92"/><use href="#mg-leaf" transform="translate(195.9 180.5) rotate(24) scale(1.03)" style="color:#88a78b" opacity="0.62"/></g>
+<g class="mg-willow" style="transform-origin:203px 76px;--mg-delay:-2.31s"><path d="M203 76q13 33.2 13 107" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(207.3 95.5) rotate(32) scale(1.08)" style="color:#88a78b" opacity="0.95"/><use href="#mg-leaf" transform="translate(209.1 105.2) rotate(-31) scale(0.82)" style="color:#648d84" opacity="0.66"/><use href="#mg-leaf" transform="translate(210.7 114.9) rotate(31) scale(1.06)" style="color:#bdd1a1" opacity="0.69"/><use href="#mg-leaf" transform="translate(212.1 124.6) rotate(-22) scale(0.92)" style="color:#648d84" opacity="0.73"/><use href="#mg-leaf" transform="translate(213.3 134.4) rotate(20) scale(0.74)" style="color:#88a78b" opacity="0.71"/><use href="#mg-leaf" transform="translate(214.3 144.1) rotate(-18) scale(0.99)" style="color:#88a78b" opacity="0.74"/><use href="#mg-leaf" transform="translate(215.0 153.8) rotate(32) scale(0.99)" style="color:#9eb78e" opacity="0.80"/><use href="#mg-leaf" transform="translate(215.6 163.5) rotate(-36) scale(0.88)" style="color:#648d84" opacity="0.77"/><use href="#mg-leaf" transform="translate(215.9 173.3) rotate(22) scale(0.68)" style="color:#bdd1a1" opacity="0.94"/></g>
+<g class="mg-willow" style="transform-origin:226px 72px;--mg-delay:-2.64s"><path d="M226 72q10 26.4 10 85" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(229.3 87.5) rotate(21) scale(0.91)" style="color:#9eb78e" opacity="0.80"/><use href="#mg-leaf" transform="translate(230.7 95.2) rotate(-29) scale(0.90)" style="color:#9eb78e" opacity="0.74"/><use href="#mg-leaf" transform="translate(232.0 102.9) rotate(34) scale(1.00)" style="color:#9eb78e" opacity="0.87"/><use href="#mg-leaf" transform="translate(233.0 110.6) rotate(-19) scale(0.73)" style="color:#88a78b" opacity="0.84"/><use href="#mg-leaf" transform="translate(233.9 118.4) rotate(36) scale(0.79)" style="color:#648d84" opacity="0.71"/><use href="#mg-leaf" transform="translate(234.7 126.1) rotate(-36) scale(1.13)" style="color:#88a78b" opacity="0.90"/><use href="#mg-leaf" transform="translate(235.3 133.8) rotate(20) scale(0.95)" style="color:#9eb78e" opacity="0.89"/><use href="#mg-leaf" transform="translate(235.7 141.5) rotate(-30) scale(0.67)" style="color:#9eb78e" opacity="0.91"/><use href="#mg-leaf" transform="translate(235.9 149.3) rotate(21) scale(0.84)" style="color:#9eb78e" opacity="0.93"/></g>
+<g class="mg-willow" style="transform-origin:250px 71px;--mg-delay:-2.97s"><path d="M250 71q11 23.9 11 77" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(253.6 85.0) rotate(55) scale(0.76)" style="color:#88a78b" opacity="0.79"/><use href="#mg-leaf" transform="translate(255.2 92.0) rotate(-2) scale(1.01)" style="color:#648d84" opacity="0.85"/><use href="#mg-leaf" transform="translate(256.5 99.0) rotate(58) scale(0.73)" style="color:#bdd1a1" opacity="0.87"/><use href="#mg-leaf" transform="translate(257.7 106.0) rotate(0) scale(0.81)" style="color:#648d84" opacity="0.77"/><use href="#mg-leaf" transform="translate(258.7 113.0) rotate(51) scale(0.69)" style="color:#648d84" opacity="0.77"/><use href="#mg-leaf" transform="translate(259.5 120.0) rotate(-18) scale(1.07)" style="color:#648d84" opacity="0.86"/><use href="#mg-leaf" transform="translate(260.2 127.0) rotate(45) scale(0.79)" style="color:#9eb78e" opacity="0.80"/><use href="#mg-leaf" transform="translate(260.6 134.0) rotate(-18) scale(0.80)" style="color:#648d84" opacity="0.75"/><use href="#mg-leaf" transform="translate(260.9 141.0) rotate(39) scale(0.86)" style="color:#bdd1a1" opacity="0.72"/></g>
+<g class="mg-willow" style="transform-origin:170px 107px;--mg-delay:-3.30s"><path d="M170 107q4 21.4 4 69" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(171.3 119.5) rotate(38) scale(1.09)" style="color:#bdd1a1" opacity="0.71"/><use href="#mg-leaf" transform="translate(171.9 125.8) rotate(-8) scale(0.94)" style="color:#648d84" opacity="0.86"/><use href="#mg-leaf" transform="translate(172.4 132.1) rotate(46) scale(0.67)" style="color:#9eb78e" opacity="0.88"/><use href="#mg-leaf" transform="translate(172.8 138.4) rotate(1) scale(0.94)" style="color:#648d84" opacity="0.86"/><use href="#mg-leaf" transform="translate(173.2 144.6) rotate(55) scale(0.85)" style="color:#bdd1a1" opacity="0.79"/><use href="#mg-leaf" transform="translate(173.5 150.9) rotate(-12) scale(0.69)" style="color:#648d84" opacity="0.82"/><use href="#mg-leaf" transform="translate(173.7 157.2) rotate(39) scale(0.86)" style="color:#9eb78e" opacity="0.76"/><use href="#mg-leaf" transform="translate(173.9 163.5) rotate(-17) scale(1.12)" style="color:#88a78b" opacity="0.94"/><use href="#mg-leaf" transform="translate(174.0 169.7) rotate(49) scale(0.82)" style="color:#648d84" opacity="0.65"/></g>
+<g class="mg-willow" style="transform-origin:195px 105px;--mg-delay:-3.63s"><path d="M195 105q11 24.8 11 80" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(198.6 119.5) rotate(53) scale(0.78)" style="color:#88a78b" opacity="0.79"/><use href="#mg-leaf" transform="translate(200.2 126.8) rotate(-2) scale(0.68)" style="color:#bdd1a1" opacity="0.69"/><use href="#mg-leaf" transform="translate(201.5 134.1) rotate(39) scale(1.10)" style="color:#9eb78e" opacity="0.66"/><use href="#mg-leaf" transform="translate(202.7 141.4) rotate(-1) scale(1.04)" style="color:#9eb78e" opacity="0.83"/><use href="#mg-leaf" transform="translate(203.7 148.6) rotate(50) scale(0.83)" style="color:#88a78b" opacity="0.82"/><use href="#mg-leaf" transform="translate(204.5 155.9) rotate(-11) scale(0.74)" style="color:#648d84" opacity="0.63"/><use href="#mg-leaf" transform="translate(205.2 163.2) rotate(48) scale(0.92)" style="color:#648d84" opacity="0.79"/><use href="#mg-leaf" transform="translate(205.6 170.5) rotate(-17) scale(0.79)" style="color:#648d84" opacity="0.75"/><use href="#mg-leaf" transform="translate(205.9 177.7) rotate(58) scale(1.03)" style="color:#648d84" opacity="0.81"/></g>
+<g class="mg-willow" style="transform-origin:214px 105px;--mg-delay:-3.96s"><path d="M214 105q13 25.7 13 83" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(218.3 120.1) rotate(45) scale(1.14)" style="color:#88a78b" opacity="0.66"/><use href="#mg-leaf" transform="translate(220.1 127.6) rotate(-18) scale(0.70)" style="color:#648d84" opacity="0.89"/><use href="#mg-leaf" transform="translate(221.7 135.2) rotate(38) scale(0.75)" style="color:#bdd1a1" opacity="0.68"/><use href="#mg-leaf" transform="translate(223.1 142.7) rotate(-12) scale(1.00)" style="color:#9eb78e" opacity="0.71"/><use href="#mg-leaf" transform="translate(224.3 150.3) rotate(45) scale(0.95)" style="color:#648d84" opacity="0.82"/><use href="#mg-leaf" transform="translate(225.3 157.8) rotate(0) scale(0.87)" style="color:#88a78b" opacity="0.85"/><use href="#mg-leaf" transform="translate(226.0 165.4) rotate(57) scale(1.02)" style="color:#9eb78e" opacity="0.92"/><use href="#mg-leaf" transform="translate(226.6 172.9) rotate(-19) scale(0.73)" style="color:#bdd1a1" opacity="0.89"/><use href="#mg-leaf" transform="translate(226.9 180.5) rotate(55) scale(0.89)" style="color:#9eb78e" opacity="0.85"/></g>
+<g class="mg-willow" style="transform-origin:240px 113px;--mg-delay:-4.29s"><path d="M240 113q17 22.9 17 74" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(245.6 126.5) rotate(40) scale(0.72)" style="color:#88a78b" opacity="0.91"/><use href="#mg-leaf" transform="translate(248.0 133.2) rotate(-19) scale(0.82)" style="color:#648d84" opacity="0.89"/><use href="#mg-leaf" transform="translate(250.1 139.9) rotate(48) scale(1.03)" style="color:#648d84" opacity="0.66"/><use href="#mg-leaf" transform="translate(251.9 146.6) rotate(-17) scale(0.67)" style="color:#88a78b" opacity="0.81"/><use href="#mg-leaf" transform="translate(253.5 153.4) rotate(44) scale(1.06)" style="color:#bdd1a1" opacity="0.87"/><use href="#mg-leaf" transform="translate(254.8 160.1) rotate(-9) scale(1.07)" style="color:#bdd1a1" opacity="0.78"/><use href="#mg-leaf" transform="translate(255.7 166.8) rotate(57) scale(0.68)" style="color:#bdd1a1" opacity="0.75"/><use href="#mg-leaf" transform="translate(256.4 173.5) rotate(-19) scale(0.83)" style="color:#9eb78e" opacity="0.73"/><use href="#mg-leaf" transform="translate(256.9 180.3) rotate(53) scale(0.81)" style="color:#88a78b" opacity="0.62"/></g>
+<g class="mg-willow" style="transform-origin:269px 114px;--mg-delay:-4.62s"><path d="M269 114q11 20.1 11 65" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(272.6 125.8) rotate(57) scale(1.01)" style="color:#648d84" opacity="0.93"/><use href="#mg-leaf" transform="translate(274.2 131.7) rotate(-5) scale(1.10)" style="color:#648d84" opacity="0.76"/><use href="#mg-leaf" transform="translate(275.5 137.6) rotate(49) scale(0.94)" style="color:#bdd1a1" opacity="0.84"/><use href="#mg-leaf" transform="translate(276.7 143.5) rotate(1) scale(0.93)" style="color:#648d84" opacity="0.69"/><use href="#mg-leaf" transform="translate(277.7 149.5) rotate(53) scale(0.74)" style="color:#9eb78e" opacity="0.92"/><use href="#mg-leaf" transform="translate(278.5 155.4) rotate(-14) scale(0.68)" style="color:#bdd1a1" opacity="0.74"/><use href="#mg-leaf" transform="translate(279.2 161.3) rotate(38) scale(1.09)" style="color:#bdd1a1" opacity="0.92"/><use href="#mg-leaf" transform="translate(279.6 167.2) rotate(-15) scale(0.72)" style="color:#88a78b" opacity="0.66"/><use href="#mg-leaf" transform="translate(279.9 173.1) rotate(50) scale(1.00)" style="color:#88a78b" opacity="0.78"/></g>
+<g class="mg-willow" style="transform-origin:285px 127px;--mg-delay:-4.95s"><path d="M285 127q13 13.9 13 45" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(289.3 135.2) rotate(58) scale(0.89)" style="color:#9eb78e" opacity="0.87"/><use href="#mg-leaf" transform="translate(291.1 139.3) rotate(1) scale(1.08)" style="color:#9eb78e" opacity="0.76"/><use href="#mg-leaf" transform="translate(292.7 143.4) rotate(47) scale(1.03)" style="color:#9eb78e" opacity="0.72"/><use href="#mg-leaf" transform="translate(294.1 147.5) rotate(1) scale(0.83)" style="color:#9eb78e" opacity="0.68"/><use href="#mg-leaf" transform="translate(295.3 151.5) rotate(40) scale(1.06)" style="color:#bdd1a1" opacity="0.66"/><use href="#mg-leaf" transform="translate(296.3 155.6) rotate(-9) scale(0.89)" style="color:#648d84" opacity="0.72"/><use href="#mg-leaf" transform="translate(297.0 159.7) rotate(51) scale(0.98)" style="color:#88a78b" opacity="0.74"/><use href="#mg-leaf" transform="translate(297.6 163.8) rotate(-9) scale(0.85)" style="color:#bdd1a1" opacity="0.75"/><use href="#mg-leaf" transform="translate(297.9 167.9) rotate(58) scale(1.08)" style="color:#88a78b" opacity="0.74"/></g></g>
+          <!-- Stone terrace and pavilion -->
+          <path d="M545 237Q576 222 624 225Q681 218 747 229Q785 231 820 246V274Q773 269 731 257Q642 260 581 251Z" fill="#1c383e"/>
+          <path d="M585 229h186l17 9H571Zm-14 9h217l-10 6H565Z" fill="#788b81"/><path d="M571 239h217l-10 6H565Z" fill="#263d46"/>
+          <path d="M612 153v74m50-73v72m45-71v72m43-75v75" stroke="#182b39" stroke-width="8"/>
+          <path d="M611 156v70m53-70v70m43-69v69m42-69v70" stroke="#856f60" stroke-width="3"/>
+          <path d="M610 168h140m-143 44h148m-143 11h138m-132-11v11m13-11v11m12-11v11m75-11v11m13-11v11m12-11v11" fill="none" stroke="#847166" stroke-width="2"/>
+          <path d="M589 155q12-1 24-13q17-13 42-21q15-5 23-14q7 9 22 13q28 6 49 24q11 9 23 9l-9 8q-20 3-46-2h-62q-30 4-56 3Z" fill="url(#mg-roof)" stroke="#122936" stroke-width="1.8"/>
+          <path d="M588 153q18 7 51 4h83q31 4 52-6m-96-44q-10 18-36 47m36-47q8 17 35 47m-35-47q1 24 1 47m-43-25q-17 15-26 23m110-24q16 12 22 25" fill="none" stroke="#a7b6a0" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M589 154q-4-5-8-9q1 12 13 16q29 7 64-2h48q55 10 74-9q-3-1-6 1m-96-43v-9" fill="none" stroke="#192e3b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="679" cy="98" r="2.7" fill="#cdb38a"/>
+          <g transform="translate(732 175)">
+            <circle r="15" fill="url(#mg-halo)"/><path d="M0-14v7M0 5v4" stroke="#e2ba72" stroke-width="1.4"/><rect x="-4" y="-8" width="8" height="13" rx="3" fill="#eac083"/><path d="M-3-2h6" stroke="#a16c45"/>
+          </g>
+          <!-- Seated youth: moonlit, upturned profile and ivory robe -->
+          <g transform="translate(688 192)">
+            <path d="M-7 4q-4 9-12 13l-10 8q2 4 8 1l15-9q15 3 21-4L9 3Z" fill="#8daeab" stroke="#183140" stroke-width="1.2"/>
+            <path d="M-3-12q6-2 10 5q4 9 7 18q-5 6-15 3L-8 5q1-7 5-17Z" fill="#c1d5c6" stroke="#263f4a" stroke-width="1.2"/>
+            <path d="M-6-4q-1 8-10 11m18-16q-4 8-7 13M-3 7q5 3 11 2" fill="none" stroke="#789b97" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M-2-13l-2-5q-5 1-7-2l-1-4l-3-1l4-4q2-6 8-5q7 0 8 6q0 5-3 10l2 6Z" fill="#d7aa83" stroke="#213843" stroke-width="1"/>
+            <path d="M-12-29q-2-4 3-7q4-4 8-3q8 1 9 8q0 8-5 11l-2-7q1-5-4-3l-3-4q-3 0-6 5Z" fill="#142636"/>
+            <path d="M-10-27l3-1" stroke="#3f3940" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M-13 7l-5 0l-4 2q0 2 3 2l7-2" fill="#d7aa83"/>
+            <path d="M-11 16h29m-24 1v7m19-7v7" stroke="#182f3a" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g fill="none" stroke="#789182" stroke-width="1.4" stroke-linecap="round" opacity=".64">
+            <path d="M24 242q-1-13-10-21m14 20q4-13 13-16m32 12q0-10-9-16m104 20q-2-9-10-13m16 15q1-10 9-13m633 21q-5-16-14-19m7 22q-13-13-24-14m17 17q-12-7-20-4"/>
+          </g>
+          <g fill="none" stroke="none" aria-hidden="true">
+            <path id="mg-flight-a" d="M785 116C714 79 654 49 591 68C520 88 510 153 426 146C354 140 393 70 335 57C272 34 174 43 194 86C203 106 221 104 245 106"/>
+            <path id="mg-flight-b" d="M40 186C74 209 163 204 203 175C238 150 212 112 285 98C351 86 400 113 378 145C355 178 316 143 267 106"/>
+          </g>
+          <g class="mg-oriole" transform="translate(245 106)">
+            <use href="#mg-bird-body"/>
+            <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
+            <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
+          </g>
+          <g class="mg-oriole" transform="translate(267 106) scale(-.87 .87)">
+            <use href="#mg-bird-body"/>
+            <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
+            <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="en">Orioles under the Moon</span><span data-lang="zh">月下双鹂</span>
+          <button type="button" class="mg-replay" hidden><span class="en">Replay flight</span><span data-lang="zh">重看黄鹂</span></button>
+        </figcaption>
+      </figure>
       <p class="summary-kicker">Sections at a glance · select to jump</p>
       <div class="stats" aria-label="Homepage sections at a glance">
         <a class="stat" href="#publications"><strong>02 / PUBLICATIONS</strong><small><span class="en">3 first-author · 3 collaborative papers</span><span data-lang="zh">3 篇第一作者 · 3 篇合作论文</span></small></a><a class="stat" href="#service"><strong>03 / ACADEMIC SERVICE</strong><small><span class="en">ICML 2025 · ACL 2025 · 4 journals</span><span data-lang="zh">ICML 2025 · ACL 2025 · 4 本期刊</span></small></a><a class="stat" href="#elsewhere"><strong>04 / ACHIEVEMENTS</strong><small><span class="en">2 patents · 2 competition results</span><span data-lang="zh">2 项专利 · 2 项竞赛成绩</span></small></a>
@@ -375,6 +509,88 @@
       motion.addEventListener('change',play);
       fit();play();
     })();
+  </script>
+
+  <script>
+  (() => {
+    const scene = document.getElementById('moon-garden');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const button = scene.querySelector('.mg-replay');
+    const tracks = ['mg-flight-a', 'mg-flight-b'].map(id => document.getElementById(id));
+    const birds = Array.from(scene.querySelectorAll('.mg-oriole')).map((node, i) => ({
+      node, wing: node.querySelector('.mg-wing'), feet: node.querySelector('.mg-feet'),
+      len: tracks[i].getTotalLength(), path: tracks[i], duration: [10.4, 12][i], size: [1, .87][i],
+      x: [245, 267][i], face: [1, -1][i]
+    }));
+    const tucked = 'M3-4Q-7-8-16 0Q-6 6 3 1Z';
+    let token = 0, clock = 0, last = null, active = false, began = false, onscreen = false;
+    function label(en, zh) {
+      button.querySelector('.en').textContent = en;
+      button.querySelector('[data-lang="zh"]').textContent = zh;
+    }
+    function perch(b) {
+      b.node.setAttribute('transform', `translate(${b.x} 106) scale(${b.face*b.size} ${b.size})`);
+      b.wing.setAttribute('d', tucked);
+      b.feet.setAttribute('opacity', '1');
+    }
+    function finish() {
+      active = false;
+      if (token) cancelAnimationFrame(token);
+      token = 0;
+      birds.forEach(perch);
+      scene.classList.remove('mg-active');
+      scene.dataset.flight = 'perched';
+      button.hidden = motion.matches;
+      label('Replay flight', '重看黄鹂');
+    }
+    function draw(b, i, t) {
+      const progress = Math.min(1, t / b.duration);
+      if (progress >= 1) { perch(b); return; }
+      // Cruise with a small ease-out as the birds extend their feet.
+      const u = progress < .84 ? progress : .84 + .16 * (1 - (1 - (progress-.84)/.16)**1.55);
+      const d = b.len*u;
+      const q = b.path.getPointAtLength(d), r = b.path.getPointAtLength(Math.min(b.len,d+2));
+      const face = r.x < q.x ? -1 : 1;
+      const tilt = Math.max(-22,Math.min(22,Math.atan2(r.y-q.y,Math.max(.32,Math.abs(r.x-q.x)))*180/Math.PI))*face;
+      const settle = Math.min(1, (1-progress)*9);
+      const bob = 2.2*Math.sin(t*8 + i)*settle;
+      b.node.setAttribute('transform', `translate(${q.x.toFixed(2)} ${(q.y+bob).toFixed(2)}) rotate(${(tilt*settle).toFixed(2)}) scale(${face*b.size} ${b.size})`);
+      const glide = Math.sin(t*2.6+i) > .43 && progress < .92;
+      const wingY = glide ? -10 : -10 + 14*Math.sin(t*29+i*2);
+      b.wing.setAttribute('d', `M4-3Q-6 ${(wingY*.75-5).toFixed(1)} -21 ${wingY.toFixed(1)}Q-10 ${(wingY*.65+7).toFixed(1)} 1 3Z`);
+      b.feet.setAttribute('opacity', progress > .91 ? String((progress-.91)/.09) : '0');
+    }
+    function frame(now) {
+      token = 0;
+      if (!active || !onscreen || document.hidden) { last = null; return; }
+      if (last !== null) clock += Math.min(55,now-last)/1000;
+      last = now;
+      birds.forEach((b,i)=>draw(b,i,clock));
+      if (clock >= 12) finish(); else token = requestAnimationFrame(frame);
+    }
+    function refresh() {
+      scene.classList.toggle('mg-active', active && onscreen && !document.hidden);
+      if (active && onscreen && !document.hidden && !token) token = requestAnimationFrame(frame);
+      if (!onscreen || document.hidden) last = null;
+    }
+    function play() {
+      if (motion.matches) return;
+      began = true; clock = 0; last = null; active = true;
+      scene.dataset.flight = 'flying'; button.hidden = false;
+      label('Skip to willow', '直接看栖柳');
+      birds.forEach((b,i)=>draw(b,i,0));
+      refresh();
+    }
+    button.addEventListener('click', () => active ? finish() : play());
+    document.addEventListener('visibilitychange', refresh);
+    motion.addEventListener('change', finish);
+    finish();
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      if (onscreen && !began && !motion.matches) play();
+      refresh();
+    }, {threshold:.32}).observe(scene);
+  })();
   </script>
 </body>
 </html>
