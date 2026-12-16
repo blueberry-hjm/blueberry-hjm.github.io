@@ -108,11 +108,11 @@
     .moon-garden figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 12px;background:#13283a;color:#f5e2b7;font:13px var(--sans);letter-spacing:.04em}
     .mg-replay{min-height:32px;border:1px solid #78958e;border-radius:5px;background:#203b4b;color:#fff0cd;padding:3px 10px;font:inherit;cursor:pointer}
     .mg-replay:hover{background:#2b4d5d}.mg-replay:focus-visible{outline:2px solid #f2d392;outline-offset:2px}
-    .moon-garden:not(.mg-active) .mg-mist,.moon-garden:not(.mg-active) .mg-shimmer,.moon-garden:not(.mg-active) .mg-willow{animation-play-state:paused}
-    .mg-mist{animation:mg-drift 7s ease-in-out infinite alternate}.mg-shimmer{animation:mg-glimmer 3.3s ease-in-out infinite alternate}.mg-willow{animation:mg-sway 3.9s var(--mg-delay) ease-in-out infinite alternate}
-    @keyframes mg-drift{to{transform:translateX(26px)}}@keyframes mg-glimmer{to{opacity:.72;transform:translateX(2px)}}@keyframes mg-sway{from{transform:rotate(-2.8deg)}to{transform:rotate(3deg)}}
+    .moon-garden:not(.mg-active) .mg-mist,.moon-garden:not(.mg-active) .mg-reflection,.moon-garden:not(.mg-active) .mg-willow{animation-play-state:paused}
+    .mg-mist{animation:mg-drift 7s ease-in-out infinite alternate}.mg-ripple-bands{transform-origin:472px 250px;animation:mg-glimmer 3.9s ease-in-out infinite alternate}.moon-garden:not(.mg-active) .mg-ripple-bands{animation-play-state:paused}.mg-willow{animation:mg-sway 3.9s var(--mg-delay) ease-in-out infinite alternate}
+    @keyframes mg-drift{to{transform:translateX(26px)}}@keyframes mg-glimmer{from{transform:scaleX(.96) translateX(-2px);opacity:.80}to{transform:scaleX(1.06) translateX(4px);opacity:.98}}@keyframes mg-sway{from{transform:rotate(-2.8deg)}to{transform:rotate(3deg)}}
     @media(max-width:640px){.moon-garden{margin:13px 0 21px}.moon-garden figcaption{font-size:12px;padding:5px 9px}.mg-replay{min-height:36px}}
-    @media(prefers-reduced-motion:reduce){.moon-garden .mg-mist,.moon-garden .mg-shimmer,.moon-garden .mg-willow{animation:none}}
+    @media(prefers-reduced-motion:reduce){.moon-garden .mg-mist,.moon-garden .mg-ripple-bands,.moon-garden .mg-willow{animation:none}}
   </style>
 </head>
 <body>
@@ -156,10 +156,10 @@
           <title id="moon-garden-name">Two golden orioles meet on a willow as a young man watches the full moon from a lakeside pavilion. / 双鹂栖柳，少年在湖边凉亭中仰望圆月。</title>
           <defs>
             <linearGradient id="mg-sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
-              <stop stop-color="#111d37"/><stop offset=".72" stop-color="#223d50"/><stop offset="1" stop-color="#496461"/>
+              <stop stop-color="#08172b"/><stop offset=".72" stop-color="#263b52"/><stop offset="1" stop-color="#596c6b"/>
             </linearGradient>
             <linearGradient id="mg-water" x2="0" y2="1" gradientUnits="objectBoundingBox">
-              <stop stop-color="#385c60"/><stop offset="1" stop-color="#152e42"/>
+              <stop stop-color="#354f5d"/><stop offset="1" stop-color="#102132"/>
             </linearGradient>
             <linearGradient id="mg-moon" x2=".25" y2="1" gradientUnits="objectBoundingBox">
               <stop stop-color="#fff9d8"/><stop offset="1" stop-color="#e6c992"/>
@@ -171,24 +171,70 @@
               <stop stop-color="#63857d"/><stop offset="1" stop-color="#224350"/>
             </linearGradient>
             <g id="mg-leaf">
-              <path d="M0 0 Q8 1 11 11 Q4 10 0 0" fill="currentColor"/>
+              <path d="M0 0 C4 0 9 5 12 13 C6 11 2 6 0 0" fill="currentColor"/>
+            </g>
+            <linearGradient id="mg-plume" x1=".12" y1=".12" x2=".75" y2=".94">
+              <stop stop-color="#b69430"/><stop offset=".42" stop-color="#e9b636"/><stop offset=".69" stop-color="#f6cf61"/><stop offset="1" stop-color="#a46e22"/>
+            </linearGradient>
+            <radialGradient id="mg-head" cx=".53" cy=".22" r=".92">
+              <stop stop-color="#ffe180"/><stop offset=".48" stop-color="#e9ba3f"/><stop offset="1" stop-color="#aa7521"/>
+            </radialGradient>
+            <linearGradient id="mg-primaries" x1="1" y1="0" x2=".15" y2=".87">
+              <stop stop-color="#6c654a"/><stop offset=".48" stop-color="#34393a"/><stop offset="1" stop-color="#171f29"/>
+            </linearGradient>
+            <linearGradient id="mg-beak" x2=".2" y2="1"><stop stop-color="#e19b89"/><stop offset="1" stop-color="#92584c"/></linearGradient>
+            <g id="mg-tail">
+              <path d="M-8 2Q-19 4-34 10l-1 3q10-1 19-5q-10 4-18 7l2 2q14-4 25-11Z" fill="#252e32"/>
+              <path d="M-28 8l-6 2l-1 3l6-1m1 1l-6 2l2 2l5-2" fill="#c49c42"/>
+              <path d="M-33 12q7-3 16-5m-13 8q8-3 16-7" fill="none" stroke="#9a8548" stroke-width=".47" opacity=".75"/>
             </g>
             <g id="mg-bird-body">
-              <path d="M-10 1L-23 5L-17 9L-7 6Z" fill="#222537"/>
-              <path d="M-14 0Q-8-9 4-7Q7-12 13-9Q18-7 17-2Q16 5 9 7Q-5 12-14 0Z" fill="#f5c64e"/>
-              <path d="M-9 3Q1 6 9 3Q6 10-3 8Z" fill="#ffe39a"/>
-              <path d="M5-6Q10-7 16-5L15-2Q10-4 7-3Z" fill="#292534"/>
-              <circle cx="12" cy="-5.5" r="1.25" fill="#131a29"/><circle cx="12.4" cy="-5.9" r=".42" fill="#fff5cb"/>
-              <path d="M17-4L22-1L17 0Z" fill="#e78662"/>
+              <path d="M-16 1Q-9-8 1-8q4-5 10-4q7 1 8 8q-1 6-6 8q-4 6-12 6q-9 0-17-9Z" fill="url(#mg-plume)"/>
+              <path d="M-10 1Q-4 3 2-1q5-4 3-7q2-5 8-4q6 2 6 7q0 5-6 8Q6 6 1 6Q-6 5-10 1Z" fill="url(#mg-head)"/>
+              <path d="M17-7Q12-8 9-7Q5-7 4-9l-5 1Q-2-5 2-4q4 2 9-1q3-1 7 0Z" fill="#202729"/>
+              <path d="M-10 2q6 4 11 4q5 0 9-3m-17 2q4 3 9 3m-2-4q5 0 7-2" fill="none" stroke="#ffe2a0" stroke-width=".48" opacity=".59"/>
+              <path d="M18-6q4 0 8 2l-1 1l-7 1Z" fill="url(#mg-beak)"/><path d="M18-4l7 0" stroke="#754a44" stroke-width=".45"/>
+              <circle cx="13.8" cy="-6.45" r="1.4" fill="#a4634c"/><circle cx="13.9" cy="-6.48" r=".87" fill="#131a20"/><circle cx="14.2" cy="-6.82" r=".36" fill="#fff5cb"/>
+              <path d="M7-10q2-1 5-.7m-8 2q1-1.3 2-1.5" stroke="#fff0b2" stroke-width=".55" fill="none" opacity=".64"/>
             </g>
+            <g id="mg-wing-open">
+              <path d="M3 1Q0-8-10-16q-8-7-23-10q-7-1-10 1q7 3 12 6q-9-3-13-3q-1 1 2 3l11 6l-10-3q-3 0 .2 2l10 6l-8-3q-1 1 3 3l8 5l-6-1q1 2 7 5q10 4 20 3l7-1Z" fill="url(#mg-primaries)"/>
+              <path d="M2 0Q-2-11-16-15l-8-3q8 6 10 9l-5-2q2 4 6 6q-7-2-10-4q6 8 13 10q6 3 12-1Z" fill="#c69d3b" opacity=".86"/>
+              <path d="M-33-24l17 12m-22-9l19 12m-19-6l18 10m-15-6l14 8m-11-3l11 5M-17-13l7 6m-8-2l9 5" fill="none" stroke="#b9ab83" stroke-width=".55" opacity=".66"/>
+            </g>
+            <g id="mg-wing-fold">
+              <path d="M5-3Q-6-9-14-1q-5 5-13 9q10 0 18-3Q1 5 5-3Z" fill="url(#mg-primaries)"/>
+              <path d="M3-4q-9-1-15 5q5-3 11-3q-4 3-8 4q4 1 9-2Z" fill="#c8a146"/>
+              <path d="M-25 7l12-6m-9 7l12-6m-9 6l12-6" stroke="#8a8664" stroke-width=".48" fill="none" opacity=".66"/>
+            </g>
+            <g id="mg-legs">
+              <path d="M-1 7l-1 3l2 2m5-6l0 4l3 2m-11-1q3-1 5 1l-1.5 1.4m4-2.5q4-1 5 1.2l-1 1" fill="none" stroke="#bdb0a0" stroke-width="1.05" stroke-linecap="round"/>
+            </g>
+            <filter id="mg-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" seed="11" stitchTiles="stitch"/>
+            </filter>
+            <radialGradient id="mg-lake-glow">
+              <stop stop-color="#e8c897" stop-opacity=".43"/><stop offset=".42" stop-color="#c0ae9a" stop-opacity=".23"/><stop offset="1" stop-color="#c0ae9a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mg-reflected-disk" x2="0" y2="1">
+              <stop stop-color="#ffedb1" stop-opacity=".23"/><stop offset=".46" stop-color="#ffdb9b" stop-opacity=".83"/><stop offset="1" stop-color="#faf0c7" stop-opacity=".18"/>
+            </linearGradient>
+            <clipPath id="mg-lunar-disk"><circle cx="472" cy="66" r="39"/></clipPath>
           </defs>
           <path d="M0 0H820V292H0Z" fill="url(#mg-sky)"/>
+          <rect width="820" height="292" filter="url(#mg-grain)" opacity=".095" style="mix-blend-mode:soft-light"/>
           <g fill="#f8e7b5">
             <circle cx="92" cy="40" r="1" opacity=".65"/><circle cx="188" cy="23" r="1.3" opacity=".77"/><circle cx="268" cy="57" r="1.15" opacity=".54"/><circle cx="349" cy="28" r="1" opacity=".72"/><circle cx="395" cy="53" r="1.2" opacity=".53"/><circle cx="548" cy="25" r="1.14" opacity=".74"/><circle cx="673" cy="33" r="1.25" opacity=".64"/><circle cx="762" cy="65" r="1.1" opacity=".56"/><path d="M577 52v10m-5-5h10M304 41v7m-3.5-3.5h7" opacity=".68" stroke="#f2dbae" stroke-width="1"/>
           </g>
           <circle cx="472" cy="66" r="105" fill="url(#mg-halo)"/>
           <circle cx="472" cy="66" r="39" fill="url(#mg-moon)"/>
-          <g fill="#ba956a" opacity=".16"><path d="M456 43q-13 7-12 18q4 5 12 1t8-15q-3-5-8-4Zm27 18q-8 0-9 8t-10 11q4 11 17 10q19-8 11-22q-3-5-9-7Z"/><circle cx="490" cy="45" r="4"/><circle cx="449" cy="76" r="3"/></g>
+          <g clip-path="url(#mg-lunar-disk)">
+            <path d="M437 52q5-12 13-11l8 5l-1 9l7 4l-5 7l-9-4l-4 6l-8-1Zm21-23l10 1l7 5l-2 6l8 6l-3 6l-7 2l-2-9l-8-7Zm25 22l7-7l7 4l2 6l7 8l-5 5l-10-3l-8 7l-7-3l1-10Zm-19 17l8 5l5-1l4 7l-5 6l6 4l-4 7l-7-3l-6 6l-8-4l-9-6l1-5l5-2l3-9Z" fill="#a3866f" opacity=".22"/>
+            <path d="M441 54q8 4 14-3m31 11q4-5 11-3m-43 29q4 3 7 0m20 6q3-4 9-3" fill="none" stroke="#ffeccd" stroke-width="1.5" opacity=".4"/>
+            <circle cx="453" cy="76" r="4.4" fill="#85664d" fill-opacity=".18" stroke="#fff0c9" stroke-opacity=".55" stroke-width=".75"/>
+            <circle cx="490" cy="75" r="3" fill="#88664a" fill-opacity=".14" stroke="#fff0c9" stroke-opacity=".45" stroke-width=".65"/>
+            <rect x="431" y="25" width="82" height="82" filter="url(#mg-grain)" opacity=".41" style="mix-blend-mode:soft-light"/>
+          </g>
           <g class="mg-mist" fill="none" stroke="#b6cbc4" stroke-linecap="round">
             <path d="M290 85q36-6 75 0t73 0m43 4q53-5 102 0" opacity=".37"/><path d="M375 93q44-2 82 0m4 0h24M553 82h41M691 58h46" opacity=".25"/>
           </g>
@@ -200,15 +246,19 @@
               <path d="M11 210h109m148-5h83m-44 21h94m-70 28h48m-69 18h76m-381 0h111m144-21h46m254-30h97m-91 41h126m-98 19h63m101-56h54m-60 42h54M218 207h29M542 248h62"/>
               <path d="M13 229q49 3 91 0m279-32q85 2 157 0m117 41q47 2 101 0m-156 41h28M206 280h23"/>
             </g>
-            <g stroke="#ecd49c" opacity=".47" class="mg-shimmer">
-              <path d="M448 200h51m-67 8h79m-96 10h38m13 0h59m-83 9h81m-102 10h53m13 0h48m-122 13h109m-123 12h71m10 0h47m-99 11h65m-84 10h35m27 0h73"/>
-            </g>
+          </g>
+          <g aria-hidden="true" class="mg-reflection">
+            <ellipse cx="472" cy="249" rx="131" ry="47" fill="url(#mg-lake-glow)"/>
+            <ellipse cx="472" cy="249" rx="53" ry="25" fill="url(#mg-lake-glow)"/>
+            <g class="mg-ripple-bands"><path d="M464.0 197.6q19.9 1.5 39.8 0" stroke="#edd3a6" stroke-width="0.47" opacity="0.24"/><path d="M477.4 199.6q11.9 -0.6 23.7 0" stroke="#edd3a6" stroke-width="1.03" opacity="0.17"/><path d="M466.3 201.6q19.2 -1.6 38.5 0" stroke="#edd3a6" stroke-width="0.88" opacity="0.09"/><path d="M465.9 203.6q11.2 -1.1 22.3 0" stroke="#edd3a6" stroke-width="0.52" opacity="0.22"/><path d="M455.5 205.6q17.7 0.7 35.3 0" stroke="#edd3a6" stroke-width="0.98" opacity="0.36"/><path d="M456.8 207.6q19.6 -0.6 39.2 0" stroke="#edd3a6" stroke-width="0.91" opacity="0.10"/><path d="M458.5 211.6q22.7 -1.5 45.5 0" stroke="#edd3a6" stroke-width="0.68" opacity="0.18"/><path d="M444.6 213.6q23.4 0.6 46.7 0" stroke="#edd3a6" stroke-width="0.43" opacity="0.35"/><path d="M459.3 215.6q25.3 -1.5 50.7 0" stroke="#edd3a6" stroke-width="0.89" opacity="0.28"/><path d="M435.1 217.6q25.4 0.3 50.8 0" stroke="#edd3a6" stroke-width="1.03" opacity="0.14"/><path d="M452.7 219.6q22.0 0.9 44.0 0" stroke="#edd3a6" stroke-width="0.65" opacity="0.26"/><path d="M464.6 221q12.3 -0.7 24.6 0q-12.3 0.7 -24.6 0" fill="url(#mg-reflected-disk)" opacity="0.79"/><path d="M447.6 221.6q27.9 -0.9 55.9 0" stroke="#edd3a6" stroke-width="0.92" opacity="0.13"/><path d="M449.0 223q20.9 -1.7 41.8 0q-20.9 1.7 -41.8 0" fill="url(#mg-reflected-disk)" opacity="0.86"/><path d="M442.9 223.6q18.4 1.1 36.9 0" stroke="#edd3a6" stroke-width="1.02" opacity="0.17"/><path d="M442.5 225q26.5 -1.4 53.1 0q-26.5 1.4 -53.1 0" fill="url(#mg-reflected-disk)" opacity="0.75"/><path d="M461.7 225.6q28.1 -1.4 56.1 0" stroke="#edd3a6" stroke-width="0.56" opacity="0.19"/><path d="M435.2 227q30.8 -1.6 61.6 0q-30.8 1.6 -61.6 0" fill="url(#mg-reflected-disk)" opacity="0.65"/><path d="M457.4 227.6q23.4 0.4 46.8 0" stroke="#edd3a6" stroke-width="0.67" opacity="0.21"/><path d="M442.4 229q34.3 -1.8 68.6 0q-34.3 1.8 -68.6 0" fill="url(#mg-reflected-disk)" opacity="0.72"/><path d="M428.1 229.6q32.3 0.9 64.6 0" stroke="#edd3a6" stroke-width="0.41" opacity="0.14"/><path d="M431.4 231q37.1 -1.1 74.3 0q-37.1 1.1 -74.3 0" fill="url(#mg-reflected-disk)" opacity="1.00"/><path d="M459.8 231.6q21.0 -0.0 42.0 0" stroke="#edd3a6" stroke-width="0.80" opacity="0.22"/><path d="M428.5 233q39.5 -1.7 79.1 0q-39.5 1.7 -79.1 0" fill="url(#mg-reflected-disk)" opacity="0.95"/><path d="M427.4 235q41.6 -1.6 83.1 0q-41.6 1.6 -83.1 0" fill="url(#mg-reflected-disk)" opacity="0.94"/><path d="M441.5 235.6q30.2 -0.6 60.4 0" stroke="#edd3a6" stroke-width="0.62" opacity="0.29"/><path d="M424.3 237q43.3 -1.4 86.5 0q-43.3 1.4 -86.5 0" fill="url(#mg-reflected-disk)" opacity="0.63"/><path d="M422.8 237.6q28.4 -0.1 56.7 0" stroke="#edd3a6" stroke-width="0.61" opacity="0.20"/><path d="M433.3 239q44.7 -0.8 89.3 0q-44.7 0.8 -89.3 0" fill="url(#mg-reflected-disk)" opacity="0.63"/><path d="M429.3 241q45.8 -1.4 91.6 0q-45.8 1.4 -91.6 0" fill="url(#mg-reflected-disk)" opacity="0.69"/><path d="M441.4 241.6q36.9 1.4 73.7 0" stroke="#edd3a6" stroke-width="0.59" opacity="0.32"/><path d="M431.8 243q46.7 -1.1 93.4 0q-46.7 1.1 -93.4 0" fill="url(#mg-reflected-disk)" opacity="0.59"/><path d="M431.4 243.6q27.9 0.0 55.8 0" stroke="#edd3a6" stroke-width="0.54" opacity="0.08"/><path d="M429.3 245q47.3 -1.4 94.7 0q-47.3 1.4 -94.7 0" fill="url(#mg-reflected-disk)" opacity="0.56"/><path d="M439.1 245.6q34.2 -1.6 68.5 0" stroke="#edd3a6" stroke-width="0.86" opacity="0.10"/><path d="M427.2 247q47.8 -1.1 95.5 0q-47.8 1.1 -95.5 0" fill="url(#mg-reflected-disk)" opacity="0.95"/><path d="M454.1 247.6q32.4 -0.0 64.9 0" stroke="#edd3a6" stroke-width="0.85" opacity="0.21"/><path d="M425.0 249q48.0 -1.9 95.9 0q-48.0 1.9 -95.9 0" fill="url(#mg-reflected-disk)" opacity="0.83"/><path d="M432.3 249.6q38.5 -0.7 77.0 0" stroke="#edd3a6" stroke-width="0.79" opacity="0.33"/><path d="M421.9 251q48.0 -1.8 95.9 0q-48.0 1.8 -95.9 0" fill="url(#mg-reflected-disk)" opacity="0.84"/><path d="M425.7 251.6q33.2 -1.7 66.4 0" stroke="#edd3a6" stroke-width="0.92" opacity="0.12"/><path d="M430.4 253q47.8 -1.8 95.5 0q-47.8 1.8 -95.5 0" fill="url(#mg-reflected-disk)" opacity="0.61"/><path d="M443.7 253.6q39.8 -1.0 79.5 0" stroke="#edd3a6" stroke-width="0.49" opacity="0.30"/><path d="M424.9 255q47.3 -1.0 94.7 0q-47.3 1.0 -94.7 0" fill="url(#mg-reflected-disk)" opacity="0.62"/><path d="M448.8 255.6q30.7 -1.7 61.4 0" stroke="#edd3a6" stroke-width="0.70" opacity="0.31"/><path d="M419.4 257q46.7 -1.5 93.4 0q-46.7 1.5 -93.4 0" fill="url(#mg-reflected-disk)" opacity="0.60"/><path d="M427.8 259q45.8 -1.0 91.6 0q-45.8 1.0 -91.6 0" fill="url(#mg-reflected-disk)" opacity="0.89"/><path d="M446.6 259.6q31.4 1.4 62.7 0" stroke="#edd3a6" stroke-width="0.84" opacity="0.30"/><path d="M422.3 261q44.7 -1.4 89.3 0q-44.7 1.4 -89.3 0" fill="url(#mg-reflected-disk)" opacity="0.59"/><path d="M427.6 263q43.3 -1.9 86.5 0q-43.3 1.9 -86.5 0" fill="url(#mg-reflected-disk)" opacity="0.60"/><path d="M429.0 263.6q38.8 0.2 77.7 0" stroke="#edd3a6" stroke-width="1.04" opacity="0.10"/><path d="M436.2 265q41.6 -0.7 83.1 0q-41.6 0.7 -83.1 0" fill="url(#mg-reflected-disk)" opacity="0.89"/><path d="M414.9 265.6q41.9 -1.0 83.7 0" stroke="#edd3a6" stroke-width="0.51" opacity="0.36"/><path d="M431.8 267q39.5 -0.9 79.1 0q-39.5 0.9 -79.1 0" fill="url(#mg-reflected-disk)" opacity="0.98"/><path d="M435.6 267.6q36.7 0.2 73.5 0" stroke="#edd3a6" stroke-width="0.93" opacity="0.33"/><path d="M434.4 269q37.1 -0.7 74.3 0q-37.1 0.7 -74.3 0" fill="url(#mg-reflected-disk)" opacity="0.97"/><path d="M446.4 269.6q41.1 1.0 82.1 0" stroke="#edd3a6" stroke-width="0.45" opacity="0.21"/><path d="M441.5 271q34.3 -1.4 68.6 0q-34.3 1.4 -68.6 0" fill="url(#mg-reflected-disk)" opacity="0.90"/><path d="M414.0 271.6q40.0 -1.8 80.0 0" stroke="#edd3a6" stroke-width="0.76" opacity="0.22"/><path d="M436.5 273q30.8 -0.9 61.6 0q-30.8 0.9 -61.6 0" fill="url(#mg-reflected-disk)" opacity="0.67"/><path d="M439.0 275q26.5 -1.9 53.1 0q-26.5 1.9 -53.1 0" fill="url(#mg-reflected-disk)" opacity="0.99"/><path d="M415.8 275.6q39.2 -0.5 78.4 0" stroke="#edd3a6" stroke-width="0.54" opacity="0.18"/><path d="M457.9 277q20.9 -1.4 41.8 0q-20.9 1.4 -41.8 0" fill="url(#mg-reflected-disk)" opacity="0.64"/><path d="M446.3 277.6q47.6 -0.1 95.1 0" stroke="#edd3a6" stroke-width="0.53" opacity="0.07"/><path d="M455.7 279q12.3 -1.1 24.6 0q-12.3 1.1 -24.6 0" fill="url(#mg-reflected-disk)" opacity="0.91"/><path d="M421.9 279.6q44.9 1.5 89.8 0" stroke="#edd3a6" stroke-width="0.48" opacity="0.36"/><path d="M434.3 281.6q42.9 1.5 85.7 0" stroke="#edd3a6" stroke-width="0.76" opacity="0.11"/><path d="M422.3 283.6q51.8 0.8 103.6 0" stroke="#edd3a6" stroke-width="0.72" opacity="0.29"/><path d="M425.0 285.6q41.8 -0.8 83.6 0" stroke="#edd3a6" stroke-width="0.57" opacity="0.28"/><path d="M423.8 289.6q48.5 -0.9 96.9 0" stroke="#edd3a6" stroke-width="0.43" opacity="0.07"/></g>
           </g>
           <!-- Willow and its shoreline -->
           <path d="M0 242Q39 218 94 223Q134 223 166 230Q207 236 247 248Q211 258 148 265L0 278Z" fill="#183b42"/>
           <path d="M0 249Q64 233 108 237t102 12" fill="none" stroke="#668578" stroke-width="1.5" opacity=".56"/>
           <path d="M87 242q22-22 27-49q6-33 0-61c-2-13 0-29 7-49q-4 35 7 49q11-22 39-42q20-15 60-21q-43 16-64 37q-34 36-34 71q-2 38 15 62q-15-7-27-4q-13 6-30 7Z" fill="#101f2d"/>
           <path d="M120 222q14-45 5-80q12 25 0 72m8-66q18-37 48-48" fill="none" stroke="#587270" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M124 121C95 68 25 69 13 138c24-54 82-33 111-17Zm24-11c29-40 110-70 142-1c-31-36-64-20-142 1Z" fill="#263c42" opacity=".64"/>
+          <path d="M105 101q-43-24-82 12q40-24 82-12Zm43 6q51-45 93-24-46-13-93 24Z" fill="#78948a" opacity=".17"/>
           <path d="M117 139Q102 98 65 88T13 96M131 122q46-35 94-25t65 35M130 126q49-26 105-12l34-1M147 105q45-43 104-38" fill="none" stroke="#293c46" stroke-width="4" stroke-linecap="round"/>
           <path d="M145 111q50-13 90 3l34-1" fill="none" stroke="#97a694" stroke-width="1.4" opacity=".8"/>
           <g><g class="mg-willow" style="transform-origin:26px 92px;--mg-delay:0.00s"><path d="M26 92q-6 22.0 -6 71" fill="none" stroke="#7c9b82" stroke-width="1.2" opacity=".8"/><use href="#mg-leaf" transform="translate(24.0 104.9) rotate(34) scale(1.06)" style="color:#648d84" opacity="0.80"/><use href="#mg-leaf" transform="translate(23.2 111.4) rotate(-30) scale(0.89)" style="color:#88a78b" opacity="0.67"/><use href="#mg-leaf" transform="translate(22.4 117.8) rotate(32) scale(0.98)" style="color:#88a78b" opacity="0.92"/><use href="#mg-leaf" transform="translate(21.8 124.3) rotate(-27) scale(1.01)" style="color:#9eb78e" opacity="0.72"/><use href="#mg-leaf" transform="translate(21.2 130.7) rotate(22) scale(0.95)" style="color:#9eb78e" opacity="0.79"/><use href="#mg-leaf" transform="translate(20.8 137.2) rotate(-27) scale(1.08)" style="color:#9eb78e" opacity="0.95"/><use href="#mg-leaf" transform="translate(20.4 143.6) rotate(28) scale(0.75)" style="color:#9eb78e" opacity="0.83"/><use href="#mg-leaf" transform="translate(20.2 150.1) rotate(-32) scale(0.78)" style="color:#bdd1a1" opacity="0.63"/><use href="#mg-leaf" transform="translate(20.0 156.5) rotate(31) scale(0.83)" style="color:#648d84" opacity="0.86"/></g>
@@ -255,18 +305,28 @@
             <path d="M24 242q-1-13-10-21m14 20q4-13 13-16m32 12q0-10-9-16m104 20q-2-9-10-13m16 15q1-10 9-13m633 21q-5-16-14-19m7 22q-13-13-24-14m17 17q-12-7-20-4"/>
           </g>
           <g fill="none" stroke="none" aria-hidden="true">
-            <path id="mg-flight-a" d="M785 116C714 79 654 49 591 68C520 88 510 153 426 146C354 140 393 70 335 57C272 34 174 43 194 86C203 106 211 102 226 105"/>
-            <path id="mg-flight-b" d="M40 186C74 209 163 204 203 175C238 150 212 112 285 98C351 86 400 113 378 145C355 178 318 143 273 105"/>
+            <path id="mg-flight-a" d="M22 158C61 148 88 125 116 123C157 123 181 96 226 103"/>
+            <path id="mg-flight-b" d="M799 47C676 47 651 97 561 115C462 135 393 82 335 88C305 92 293 97 273 103"/>
           </g>
-          <g class="mg-oriole" transform="translate(226 105)">
-            <use href="#mg-bird-body"/>
-            <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
-            <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
+          <g class="mg-oriole" transform="translate(226 103) scale(1 1)">
+            <g class="mg-pose" transform="rotate(-5)">
+              <g class="mg-tail"><use href="#mg-tail"/></g>
+              <g class="mg-far" opacity="0"><use href="#mg-wing-open"/></g>
+              <use href="#mg-bird-body"/>
+              <g class="mg-near" opacity="0"><use href="#mg-wing-open"/></g>
+              <use class="mg-fold" href="#mg-wing-fold"/>
+              <g class="mg-feet"><use href="#mg-legs"/></g>
+            </g>
           </g>
-          <g class="mg-oriole" transform="translate(273 105) scale(-.87 .87)">
-            <use href="#mg-bird-body"/>
-            <path class="mg-wing" d="M3-4Q-7-8-16 0Q-6 6 3 1Z" fill="#343042" stroke="#d8a73f" stroke-width=".85"/>
-            <path class="mg-feet" d="M1 7v4m6-5v4m-8 1h5m1-1h4" fill="none" stroke="#dc9363" stroke-width="1" stroke-linecap="round"/>
+          <g class="mg-oriole" transform="translate(273 103) scale(-0.87 0.87)">
+            <g class="mg-pose" transform="rotate(-5)">
+              <g class="mg-tail"><use href="#mg-tail"/></g>
+              <g class="mg-far" opacity="0"><use href="#mg-wing-open"/></g>
+              <use href="#mg-bird-body"/>
+              <g class="mg-near" opacity="0"><use href="#mg-wing-open"/></g>
+              <use class="mg-fold" href="#mg-wing-fold"/>
+              <g class="mg-feet"><use href="#mg-legs"/></g>
+            </g>
           </g>
         </svg>
         <figcaption>
@@ -517,48 +577,63 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const button = scene.querySelector('.mg-replay');
     const tracks = ['mg-flight-a', 'mg-flight-b'].map(id => document.getElementById(id));
-    const birds = Array.from(scene.querySelectorAll('.mg-oriole')).map((node, i) => ({
-      node, wing: node.querySelector('.mg-wing'), feet: node.querySelector('.mg-feet'),
-      len: tracks[i].getTotalLength(), path: tracks[i], duration: [10.4, 12][i], size: [1, .87][i],
-      x: [226, 273][i], face: [1, -1][i]
-    }));
-    const tucked = 'M3-4Q-7-8-16 0Q-6 6 3 1Z';
+    const birds = tracks.map((path, i) => {
+      const node = scene.querySelectorAll('.mg-oriole')[i];
+      const bits = Object.fromEntries(['pose','near','far','tail','fold','feet'].map(key => [key,node.querySelector('.mg-'+key)]));
+      return {node,...bits,path,len:path.getTotalLength(),start:[.08,.42][i],dur:[6.3,9.38][i],x:[226,273][i],face:[1,-1][i],size:[1,.87][i]};
+    });
+    const clamp = u => Math.max(0,Math.min(1,u));
+    const smooth = u => {u=clamp(u);return u*u*(3-2*u);};
     let token = 0, clock = 0, last = null, active = false, began = false, onscreen = false;
     function label(en, zh) {
       button.querySelector('.en').textContent = en;
       button.querySelector('[data-lang="zh"]').textContent = zh;
     }
     function perch(b) {
-      b.node.setAttribute('transform', `translate(${b.x} 105) scale(${b.face*b.size} ${b.size})`);
-      b.wing.setAttribute('d', tucked);
-      b.feet.setAttribute('opacity', '1');
+      b.node.setAttribute('transform', `translate(${b.x} 103) scale(${b.face*b.size} ${b.size})`);
+      b.pose.setAttribute('transform','rotate(-5)');
+      b.tail.removeAttribute('transform');
+      b.near.setAttribute('opacity','0'); b.far.setAttribute('opacity','0');
+      b.fold.setAttribute('opacity','1'); b.feet.setAttribute('opacity','1'); b.feet.removeAttribute('transform');
     }
     function finish() {
       active = false;
       if (token) cancelAnimationFrame(token);
-      token = 0;
-      birds.forEach(perch);
-      scene.classList.remove('mg-active');
+      token = 0; birds.forEach(perch);
+      scene.classList.toggle('mg-active', onscreen && !document.hidden && !motion.matches);
       scene.dataset.flight = 'perched';
       button.hidden = motion.matches;
       label('Replay flight', '重看黄鹂');
     }
     function draw(b, i, t) {
-      const progress = Math.min(1, t / b.duration);
-      if (progress >= 1) { perch(b); return; }
-      // Cruise with a small ease-out as the birds extend their feet.
-      const u = progress < .84 ? progress : .84 + .16 * (1 - (1 - (progress-.84)/.16)**1.55);
-      const d = b.len*u;
-      const q = b.path.getPointAtLength(d), r = b.path.getPointAtLength(Math.min(b.len,d+2));
-      const face = r.x < q.x ? -1 : 1;
-      const tilt = Math.max(-22,Math.min(22,Math.atan2(r.y-q.y,Math.max(.32,Math.abs(r.x-q.x)))*180/Math.PI))*face;
-      const settle = Math.min(1, (1-progress)*9);
-      const bob = 2.2*Math.sin(t*8 + i)*settle;
-      b.node.setAttribute('transform', `translate(${q.x.toFixed(2)} ${(q.y+bob).toFixed(2)}) rotate(${(tilt*settle).toFixed(2)}) scale(${face*b.size} ${b.size})`);
-      const glide = Math.sin(t*2.6+i) > .43 && progress < .92;
-      const wingY = glide ? -10 : -10 + 14*Math.sin(t*29+i*2);
-      b.wing.setAttribute('d', `M4-3Q-6 ${(wingY*.75-5).toFixed(1)} -21 ${wingY.toFixed(1)}Q-10 ${(wingY*.65+7).toFixed(1)} 1 3Z`);
-      b.feet.setAttribute('opacity', progress > .91 ? String((progress-.91)/.09) : '0');
+      const time = Math.max(0,t-b.start), u = clamp(time/b.dur);
+      if (u >= 1) { perch(b); return; }
+      // Cubic position easing maintains a continuous arrival velocity at the branch.
+      const s = u*.65 + smooth(u)*.35;
+      const landing = Math.max(0,(s-.79)/.21);
+      const travel = s < .79 ? s : .79+.21*(landing+landing**2-landing**3);
+      const d = b.len*travel;
+      const q = b.path.getPointAtLength(d);
+      const lead = b.path.getPointAtLength(Math.min(b.len,d+5));
+      const trail = b.path.getPointAtLength(Math.max(0,d-5));
+      const pitch = Math.atan2(lead.y-trail.y,Math.max(1,Math.abs(lead.x-trail.x)))*180/Math.PI;
+      const flair = smooth((u-.83)/.115);
+      const touch = smooth((u-.95)/.05);
+      const settle = smooth((u-.90)/.10);
+      const beat = Math.sin(time*2*Math.PI*(i ? 5.4 : 5.9)+i*.65);
+      const glide = smooth(.5+.5*Math.sin(time*1.53+i+.6))*.82*(1-flair);
+      const bob = beat*(1-glide)*.38*(1-settle);
+      const tilt = (pitch*(1-flair) - 20*flair)*(1-touch)-5*touch;
+      b.node.setAttribute('transform',`translate(${q.x.toFixed(2)} ${(q.y+bob).toFixed(2)}) scale(${b.face*b.size} ${b.size})`);
+      b.pose.setAttribute('transform',`rotate(${tilt.toFixed(1)})`);
+      const stroke = beat*(1-glide);
+      const fold = smooth((u-.955)/.045);
+      const mirror = .54 + stroke*.76 + flair*.22;
+      b.near.setAttribute('transform',`rotate(${(stroke*31-flair*18).toFixed(2)} 1 -3) scale(${(1-.24*fold).toFixed(2)} ${mirror.toFixed(2)})`);
+      b.far.setAttribute('transform',`translate(3 -3) rotate(${(-12+stroke*23).toFixed(2)} 1 -3) scale(.85 ${(.64+stroke*.53).toFixed(2)})`);
+      b.near.setAttribute('opacity',(1-fold).toFixed(3)); b.far.setAttribute('opacity',(.56*(1-fold)).toFixed(3)); b.fold.setAttribute('opacity',fold.toFixed(3));
+      b.tail.setAttribute('transform',`rotate(${(-stroke*6-flair*13).toFixed(1)} -8 2)`);
+      b.feet.setAttribute('opacity',flair.toFixed(3)); b.feet.setAttribute('transform',`translate(0 ${(-3*(1-flair)).toFixed(2)})`);
     }
     function frame(now) {
       token = 0;
@@ -566,10 +641,10 @@
       if (last !== null) clock += Math.min(55,now-last)/1000;
       last = now;
       birds.forEach((b,i)=>draw(b,i,clock));
-      if (clock >= 12) finish(); else token = requestAnimationFrame(frame);
+      if (clock >= 9.8) finish(); else token = requestAnimationFrame(frame);
     }
     function refresh() {
-      scene.classList.toggle('mg-active', active && onscreen && !document.hidden);
+      scene.classList.toggle('mg-active', onscreen && !document.hidden && !motion.matches);
       if (active && onscreen && !document.hidden && !token) token = requestAnimationFrame(frame);
       if (!onscreen || document.hidden) last = null;
     }
